@@ -1,0 +1,289 @@
+/* Page basics */
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  font-family: Arial, sans-serif;
+  color: black;
+  position: relative;
+}
+
+/* --- Top Bar & Navigation --- */
+.topbar {
+  background-color: blue;
+  height: 100px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  padding: 0 30px;
+  box-sizing: border-box;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.menu { display: flex; gap: 70px; align-items: center; }
+.nav-item {
+  position: relative;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: color .2s, transform .2s, text-shadow .2s, background-color .2s;
+  color: white;
+  text-decoration: none;
+}
+.nav-item:hover {
+  color: #ffeb3b;
+  text-shadow: 0 0 10px rgba(255,255,255,.75);
+  transform: translateY(-2px);
+  background-color: rgba(255,255,255,.15);
+}
+.nav-item::after {
+  content:"";
+  position:absolute;
+  left:10px;
+  right:10px;
+  bottom:2px;
+  height:2px;
+  background:white;
+  transform:scaleX(0);
+  transform-origin:left center;
+  transition:.25s;
+}
+.nav-item:hover::after, .nav-item.is-active::after { transform:scaleX(1); }
+.is-active { background-color: rgba(255,255,255,.12); border-radius: 6px; }
+
+/* --- Icons --- */
+.icons { display: flex; gap: 25px; align-items: center; }
+.nav-icon, .footer-icon {
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  transition: transform 0.3s, filter 0.3s;
+  filter: brightness(0.85);
+}
+.nav-icon.search:hover { filter: brightness(1.5) drop-shadow(0 0 6px #00bcd4); transform: scale(1.2); }
+.instagram:hover { filter: drop-shadow(0 0 8px #E1306C) brightness(1.4); transform: scale(1.2); }
+.facebook:hover { filter: drop-shadow(0 0 8px #1877F2) brightness(1.4); transform: scale(1.2); }
+.twitter:hover { filter: drop-shadow(0 0 8px #1DA1F2) brightness(1.4); transform: scale(1.2); }
+
+/* --- Site Title & Hero --- */
+h1 {
+  margin-top: 30px; color: blue; font-size: 110px;
+  border-right: 10px solid black; padding-right: 15px;
+  display: inline-block; margin-bottom: 0; position: relative; z-index: 3;
+  animation: fadeSlide 1.5s ease-out forwards;
+}
+h2 {
+  display: inline-block; margin: 0 0 0 20px; color: black; font-size: 40px;
+  line-height: 1.2; vertical-align: middle; position: relative; top: -40px; z-index: 3;
+  animation: fadeIn 2s ease-out forwards; animation-delay: 0.5s;
+}
+
+/* Hero video */
+.hero { position: relative; width: 100%; height: 60vh; overflow: hidden; z-index: 1; }
+.hero video { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .95; filter: brightness(.95); }
+
+/* Section titles */
+.news-title, .sports-title, .entertainment-title {
+  font-size: 60px;
+  color: blue;
+  margin-top: 80px;
+  margin-left: 50px;
+  border: none;
+  display: block;
+}
+.entertainment-title { margin-top: 150px; }
+.sports-title { margin-top: 150px; }
+
+/* Anchor spacing correction */
+#all-news-section, #contact-section, #advertise-section, #top {
+    display: block;
+    position: relative;
+    top: -120px;
+    visibility: hidden;
+    height: 0;
+    margin: 0;
+}
+
+
+/* Card grid */
+.cards {
+  display: flex; justify-content: space-between; align-items: stretch;
+  margin: 40px 80px; gap: 40px;
+}
+.card {
+  width: 400px; text-align: center; font-size: 20px; line-height: 1.5;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.card img {
+  width: 100%; height: 220px; object-fit: cover; display: block;
+  border-radius: 5px; box-shadow: 0 4px 10px rgba(0,0,0,.3);
+  transition: transform .3s, box-shadow .3s;
+}
+.card img:hover { transform: scale(1.03); box-shadow: 0 6px 15px rgba(0,0,0,.4); }
+.card h3 { font-size: 24px; font-weight: bold; margin: 10px 0 0 0; color: black; }
+.card hr { margin: 15px auto; border: 3px solid black; width: 80%; }
+.card p { margin: 6px 0; text-align: center; }
+
+/* --- Meta Icon Fixes (Eye, Comment, Heart) --- */
+:root {
+  --meta: #444;
+  --icon-blue: #1e90ff;
+  --icon-green: #16a34a;
+  --heart-red: #e11d48;
+  --icon-size: 40px;
+}
+.meta { margin-top: 8px; display: flex; justify-content: center; gap: 28px; user-select: none; }
+.meta-item, .like-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--meta);
+  font-weight: 600;
+  user-select: none;
+}
+.like-btn { background: none; border: none; padding: 0; cursor: pointer; }
+.meta svg { width: var(--icon-size); height: var(--icon-size); transition: transform .2s, color .2s, fill .2s, stroke .2s; }
+.heart path { fill: transparent; stroke: var(--heart-red); stroke-width: 2; stroke-linejoin: round; }
+.like-btn.is-liked .heart path { fill: var(--heart-red); stroke: var(--heart-red); }
+
+
+/* --- GLOBAL TITLE ANIMATIONS --- */
+@keyframes fadeSlide {
+  0% { opacity: 0; transform: translateY(-40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* --- SCROLL ANIMATIONS FOR ABOUT PAGE --- */
+.page-content.animate-on-scroll { opacity: 0; }
+.page-content.animate-on-scroll .about-h2 { opacity: 0; transform: translateY(-40px); transition: none; }
+.page-content.animate-on-scroll.animate-in { opacity: 1; }
+.page-content.animate-on-scroll.animate-in .about-h2 { animation: fadeSlide 1.5s ease-out forwards; }
+
+
+/* --- FOOTER SECTION --- */
+.footer {
+  background-color: #0047FF;
+  color: white;
+  padding: 50px 80px;
+  font-family: Arial, sans-serif;
+  margin-top: 100px;
+}
+
+.footer-section h3 { font-size: 40px; margin-bottom: 10px; transition: color 0.3s ease; }
+.footer-section h3:hover { color: #ffeb3b; }
+.newsletter button {
+  background-color: blue; /* Match site blue */
+  color: white;
+  border: none;
+  border-radius: 0 3px 3px 0;
+  padding: 10px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s;
+}
+.footer-middle { text-align: center; margin-top: 50px; }
+.social-icons { display: flex; justify-content: center; align-items: center; gap: 40px; }
+.footer-bottom { margin-top: 40px; display: flex; justify-content: space-between; font-weight: bold; font-size: 30px; }
+.footer-bottom span { cursor: pointer; transition: color 0.3s ease; }
+.footer-bottom span:hover { color: #ffeb3b; }
+
+
+/* --- PAGE CONTENT STYLING (Used for About, Contact, Advertise) --- */
+.page-content {
+    margin: 80px auto;
+    padding: 0 80px;
+    max-width: 1200px;
+    line-height: 1.8;
+}
+
+/* Updated H2 size to match Sports/News title (60px) */
+.page-content h2 {
+    font-size: 60px;
+    color: blue;
+    margin-top: 0;
+    margin-bottom: 25px;
+    text-align: left;
+    border: none;
+    animation: none;
+    top: 0;
+}
+
+.page-content p {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* --- ABOUT PAGE SPECIFIC STYLES --- */
+.about-image-section { display: flex; gap: 40px; margin: 40px 0; align-items: flex-start; }
+.about-image { max-width: 400px; height: auto; border-radius: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); object-fit: cover; }
+.about-image-section div h3 { font-size: 32px; color: #000; margin-top: 0; margin-bottom: 10px; }
+.core-value-p { font-size: 18px; margin: 10px 0; color: #333; }
+
+/* --- CONTACT INFO HOVER EFFECTS --- */
+
+/* Title H3 Hover (e.g., "Our Information") */
+.info-title {
+    transition: color 0.3s, text-shadow 0.3s;
+    cursor: default;
+}
+.info-title:hover {
+    color: blue;
+    text-shadow: 0 0 10px rgba(0, 0, 255, 0.3);
+}
+
+/* Contact Item Hover (e.g., "General Inquiries") */
+.contact-info-hover {
+    transition: color 0.3s, transform 0.3s, text-shadow 0.3s;
+    cursor: pointer;
+    display: inline-block;
+    width: 100%;
+    padding: 2px 0; /* Add slight padding for hover area */
+}
+.contact-info-hover:hover {
+    color: blue;
+    transform: translateX(5px);
+    text-shadow: 0 0 8px rgba(0, 0, 255, 0.2);
+}
+
+/* --- Contact Form Styles --- */
+.contact-form { display: grid; grid-template-columns: 1fr; gap: 20px; margin-top: 40px; }
+.contact-form label { font-weight: bold; color: #000; font-size: 16px; margin-bottom: 5px; display: block; }
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+.contact-form textarea { resize: vertical; min-height: 150px; }
+
+.contact-form button {
+    background-color: blue; /* Set to solid blue */
+    color: white;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.2s;
+    width: fit-content;
+}
+.contact-form button:hover {
+    background-color: #0047FF; /* Slightly darker shade on hover */
+    transform: translateY(-2px);
+}
